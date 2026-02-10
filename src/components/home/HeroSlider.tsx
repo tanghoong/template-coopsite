@@ -59,7 +59,7 @@ export function HeroSlider() {
   }
 
   return (
-    <div className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden">
+    <div className="relative w-full h-[400px] md:h-[500px] overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -69,23 +69,23 @@ export function HeroSlider() {
           )}
           style={{ background: slide.background }}
         >
-          <div className="container h-full flex items-center px-4 md:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-6 md:space-y-8">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-tight">
+          <div className="container h-full flex items-center px-3 md:px-4">
+            <div className="max-w-2xl space-y-4 md:space-y-5">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-tight">
                 {slide.title}
               </h1>
-              <p className="text-lg md:text-xl lg:text-2xl text-white/90 leading-relaxed max-w-2xl">
+              <p className="text-base md:text-lg text-white/90 leading-relaxed">
                 {slide.slogan}
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-3">
                 <Button
-                  size="lg"
+                  size="default"
                   variant="secondary"
-                  className="gap-2 hover:gap-3 transition-all duration-200 text-base md:text-lg h-12 md:h-14 px-6 md:px-8"
+                  className="gap-2 hover:gap-3 transition-all duration-200 h-10 md:h-11 px-5"
                   onClick={() => window.location.href = slide.ctaLink}
                 >
                   {slide.ctaText}
-                  <ArrowRight className="w-5 h-5" weight="bold" />
+                  <ArrowRight className="w-4 h-4" weight="bold" />
                 </Button>
               </div>
             </div>
@@ -95,21 +95,21 @@ export function HeroSlider() {
 
       <button
         onClick={prevSlide}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+        className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
         aria-label="Previous slide"
       >
-        <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" weight="bold" />
+        <ArrowLeft className="w-5 h-5" weight="bold" />
       </button>
 
       <button
         onClick={nextSlide}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+        className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
         aria-label="Next slide"
       >
-        <ArrowRight className="w-5 h-5 md:w-6 md:h-6" weight="bold" />
+        <ArrowRight className="w-5 h-5" weight="bold" />
       </button>
 
-      <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3">
+      <div className="absolute bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -119,7 +119,7 @@ export function HeroSlider() {
           >
             <Circle
               className={cn(
-                'w-2.5 h-2.5 md:w-3 md:h-3 transition-all duration-200',
+                'w-2 h-2 md:w-2.5 md:h-2.5 transition-all duration-200',
                 index === currentSlide ? 'text-white' : 'text-white/40'
               )}
               weight={index === currentSlide ? 'fill' : 'regular'}

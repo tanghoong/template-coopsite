@@ -9,11 +9,11 @@ export function NewsTicker() {
 
   return (
     <div className="bg-accent text-accent-foreground overflow-hidden border-b">
-      <div className="relative flex h-10 items-center">
-        <div className="flex gap-8 animate-scroll whitespace-nowrap">
+      <div className="relative flex h-8 items-center">
+        <div className="flex gap-6 animate-scroll whitespace-nowrap">
           {[...news, ...news].map((item, index) => (
             <div key={index} className="flex items-center gap-2">
-              <span className="text-sm font-medium">{item}</span>
+              <span className="text-xs font-medium">{item}</span>
               <span className="text-accent-foreground/40">•</span>
             </div>
           ))}

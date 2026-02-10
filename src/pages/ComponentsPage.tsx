@@ -39,62 +39,60 @@ export function ComponentsPage() {
 
   return (
     <div className="flex flex-col">
-      <section className="py-12 md:py-16 lg:py-24 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
-        <div className="container px-4 md:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
+      <section className="py-8 md:py-12 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
+        <div className="container px-3 md:px-4">
+          <div className="max-w-3xl mx-auto text-center space-y-3">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight">
               Component Showcase
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed">
+            <p className="text-sm md:text-base text-primary-foreground/90">
               Explore all available UI components from Shadcn/UI used in this template
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 lg:py-24 bg-background">
-        <div className="container px-4 md:px-6 lg:px-8 space-y-12">
+      <section className="py-8 md:py-12 bg-background">
+        <div className="container px-3 md:px-4 space-y-8">
           
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Buttons</h2>
-              <p className="text-muted-foreground">Various button styles and sizes</p>
+              <h2 className="text-2xl font-semibold mb-1">Buttons</h2>
+              <p className="text-sm text-muted-foreground">Various button styles and sizes</p>
             </div>
             <Card>
-              <CardContent className="p-6">
-                <div className="flex flex-wrap gap-4">
-                  <Button>Default</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
-                  <Button variant="destructive">Destructive</Button>
-                  <Button size="sm">Small</Button>
-                  <Button size="lg">Large</Button>
-                  <Button disabled>Disabled</Button>
+              <CardContent className="p-4">
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm">Default</Button>
+                  <Button size="sm" variant="secondary">Secondary</Button>
+                  <Button size="sm" variant="outline">Outline</Button>
+                  <Button size="sm" variant="ghost">Ghost</Button>
+                  <Button size="sm" variant="destructive">Destructive</Button>
+                  <Button size="sm" disabled>Disabled</Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Form Elements</h2>
-              <p className="text-muted-foreground">Input fields, textareas, and form controls</p>
+              <h2 className="text-2xl font-semibold mb-1">Form Elements</h2>
+              <p className="text-sm text-muted-foreground">Input fields, textareas, and form controls</p>
             </div>
             <Card>
-              <CardContent className="p-6 space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="input-demo">Input Field</Label>
-                  <Input id="input-demo" placeholder="Enter text here..." />
+              <CardContent className="p-4 space-y-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="input-demo" className="text-xs">Input Field</Label>
+                  <Input id="input-demo" placeholder="Enter text here..." className="h-9" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="textarea-demo">Textarea</Label>
-                  <Textarea id="textarea-demo" placeholder="Enter longer text here..." rows={4} />
+                <div className="space-y-1.5">
+                  <Label htmlFor="textarea-demo" className="text-xs">Textarea</Label>
+                  <Textarea id="textarea-demo" placeholder="Enter longer text here..." rows={3} className="text-sm" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="select-demo">Select</Label>
+                <div className="space-y-1.5">
+                  <Label htmlFor="select-demo" className="text-xs">Select</Label>
                   <Select>
-                    <SelectTrigger id="select-demo">
+                    <SelectTrigger id="select-demo" className="h-9">
                       <SelectValue placeholder="Choose an option" />
                     </SelectTrigger>
                     <SelectContent>
@@ -108,45 +106,45 @@ export function ComponentsPage() {
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Badges</h2>
-              <p className="text-muted-foreground">Labels and status indicators</p>
+              <h2 className="text-2xl font-semibold mb-1">Badges</h2>
+              <p className="text-sm text-muted-foreground">Labels and status indicators</p>
             </div>
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-4">
                 <div className="flex flex-wrap gap-2">
-                  <Badge>Default</Badge>
-                  <Badge variant="secondary">Secondary</Badge>
-                  <Badge variant="outline">Outline</Badge>
-                  <Badge variant="destructive">Destructive</Badge>
+                  <Badge className="text-xs">Default</Badge>
+                  <Badge className="text-xs" variant="secondary">Secondary</Badge>
+                  <Badge className="text-xs" variant="outline">Outline</Badge>
+                  <Badge className="text-xs" variant="destructive">Destructive</Badge>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Interactive Controls</h2>
-              <p className="text-muted-foreground">Switches, checkboxes, and radio buttons</p>
+              <h2 className="text-2xl font-semibold mb-1">Interactive Controls</h2>
+              <p className="text-sm text-muted-foreground">Switches, checkboxes, and radio buttons</p>
             </div>
             <Card>
-              <CardContent className="p-6 space-y-6">
+              <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="switch-demo">Toggle Switch</Label>
+                  <Label htmlFor="switch-demo" className="text-sm">Toggle Switch</Label>
                   <Switch id="switch-demo" checked={switchValue} onCheckedChange={setSwitchValue} />
                 </div>
                 <Separator />
-                <div className="space-y-3">
-                  <Label>Checkboxes</Label>
-                  <div className="flex flex-col gap-2">
+                <div className="space-y-2">
+                  <Label className="text-sm">Checkboxes</Label>
+                  <div className="flex flex-col gap-1.5">
                     <div className="flex items-center space-x-2">
                       <Checkbox id="check1" />
-                      <Label htmlFor="check1">Option 1</Label>
+                      <Label htmlFor="check1" className="text-sm">Option 1</Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Checkbox id="check2" />
-                      <Label htmlFor="check2">Option 2</Label>
+                      <Label htmlFor="check2" className="text-sm">Option 2</Label>
                     </div>
                   </div>
                 </div>
@@ -154,54 +152,54 @@ export function ComponentsPage() {
                 <RadioGroup defaultValue="radio1">
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="radio1" id="radio1" />
-                    <Label htmlFor="radio1">Radio Option 1</Label>
+                    <Label htmlFor="radio1" className="text-sm">Radio Option 1</Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="radio2" id="radio2" />
-                    <Label htmlFor="radio2">Radio Option 2</Label>
+                    <Label htmlFor="radio2" className="text-sm">Radio Option 2</Label>
                   </div>
                 </RadioGroup>
                 <Separator />
-                <div className="space-y-2">
-                  <Label>Slider (Value: {sliderValue[0]})</Label>
+                <div className="space-y-1.5">
+                  <Label className="text-sm">Slider (Value: {sliderValue[0]})</Label>
                   <Slider value={sliderValue} onValueChange={setSliderValue} max={100} step={1} />
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Alerts</h2>
-              <p className="text-muted-foreground">Information and status messages</p>
+              <h2 className="text-2xl font-semibold mb-1">Alerts</h2>
+              <p className="text-sm text-muted-foreground">Information and status messages</p>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               <Alert>
                 <Info className="h-4 w-4" weight="bold" />
-                <AlertTitle>Information</AlertTitle>
-                <AlertDescription>
+                <AlertTitle className="text-sm">Information</AlertTitle>
+                <AlertDescription className="text-xs">
                   This is an informational alert message
                 </AlertDescription>
               </Alert>
               <Alert variant="destructive">
                 <Warning className="h-4 w-4" weight="bold" />
-                <AlertTitle>Warning</AlertTitle>
-                <AlertDescription>
+                <AlertTitle className="text-sm">Warning</AlertTitle>
+                <AlertDescription className="text-xs">
                   This is a warning or error alert message
                 </AlertDescription>
               </Alert>
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Progress</h2>
-              <p className="text-muted-foreground">Progress indicators</p>
+              <h2 className="text-2xl font-semibold mb-1">Progress</h2>
+              <p className="text-sm text-muted-foreground">Progress indicators</p>
             </div>
             <Card>
-              <CardContent className="p-6 space-y-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
+              <CardContent className="p-4 space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex justify-between text-xs">
                     <span>Progress</span>
                     <span>{progress}%</span>
                   </div>
@@ -211,100 +209,100 @@ export function ComponentsPage() {
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Tabs</h2>
-              <p className="text-muted-foreground">Tabbed content navigation</p>
+              <h2 className="text-2xl font-semibold mb-1">Tabs</h2>
+              <p className="text-sm text-muted-foreground">Tabbed content navigation</p>
             </div>
             <Tabs defaultValue="tab1" className="w-full">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                <TabsTrigger value="tab1" className="text-sm">Tab 1</TabsTrigger>
+                <TabsTrigger value="tab2" className="text-sm">Tab 2</TabsTrigger>
+                <TabsTrigger value="tab3" className="text-sm">Tab 3</TabsTrigger>
               </TabsList>
               <TabsContent value="tab1">
                 <Card>
-                  <CardHeader>
-                    <CardTitle>Tab 1 Content</CardTitle>
-                    <CardDescription>This is the content for tab 1</CardDescription>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base">Tab 1 Content</CardTitle>
+                    <CardDescription className="text-xs">This is the content for tab 1</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Tab content goes here</p>
+                    <p className="text-sm text-muted-foreground">Tab content goes here</p>
                   </CardContent>
                 </Card>
               </TabsContent>
               <TabsContent value="tab2">
                 <Card>
-                  <CardHeader>
-                    <CardTitle>Tab 2 Content</CardTitle>
-                    <CardDescription>This is the content for tab 2</CardDescription>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base">Tab 2 Content</CardTitle>
+                    <CardDescription className="text-xs">This is the content for tab 2</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Tab content goes here</p>
+                    <p className="text-sm text-muted-foreground">Tab content goes here</p>
                   </CardContent>
                 </Card>
               </TabsContent>
               <TabsContent value="tab3">
                 <Card>
-                  <CardHeader>
-                    <CardTitle>Tab 3 Content</CardTitle>
-                    <CardDescription>This is the content for tab 3</CardDescription>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base">Tab 3 Content</CardTitle>
+                    <CardDescription className="text-xs">This is the content for tab 3</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Tab content goes here</p>
+                    <p className="text-sm text-muted-foreground">Tab content goes here</p>
                   </CardContent>
                 </Card>
               </TabsContent>
             </Tabs>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Accordion</h2>
-              <p className="text-muted-foreground">Collapsible content sections</p>
+              <h2 className="text-2xl font-semibold mb-1">Accordion</h2>
+              <p className="text-sm text-muted-foreground">Collapsible content sections</p>
             </div>
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="item-1">
-                <AccordionTrigger>Section 1</AccordionTrigger>
-                <AccordionContent>
+                <AccordionTrigger className="text-sm">Section 1</AccordionTrigger>
+                <AccordionContent className="text-xs">
                   This is the content for section 1. It can be expanded and collapsed.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2">
-                <AccordionTrigger>Section 2</AccordionTrigger>
-                <AccordionContent>
+                <AccordionTrigger className="text-sm">Section 2</AccordionTrigger>
+                <AccordionContent className="text-xs">
                   This is the content for section 2. It can be expanded and collapsed.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
-                <AccordionTrigger>Section 3</AccordionTrigger>
-                <AccordionContent>
+                <AccordionTrigger className="text-sm">Section 3</AccordionTrigger>
+                <AccordionContent className="text-xs">
                   This is the content for section 3. It can be expanded and collapsed.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Dialogs</h2>
-              <p className="text-muted-foreground">Modal dialogs and alerts</p>
+              <h2 className="text-2xl font-semibold mb-1">Dialogs</h2>
+              <p className="text-sm text-muted-foreground">Modal dialogs and alerts</p>
             </div>
             <Card>
-              <CardContent className="p-6">
-                <div className="flex flex-wrap gap-4">
+              <CardContent className="p-4">
+                <div className="flex flex-wrap gap-2">
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button>Open Dialog</Button>
+                      <Button size="sm">Open Dialog</Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Dialog Title</DialogTitle>
-                        <DialogDescription>
+                        <DialogTitle className="text-lg">Dialog Title</DialogTitle>
+                        <DialogDescription className="text-sm">
                           This is a dialog description explaining what this dialog is for.
                         </DialogDescription>
                       </DialogHeader>
-                      <div className="py-4">
+                      <div className="py-3">
                         <p className="text-sm text-muted-foreground">Dialog content goes here.</p>
                       </div>
                     </DialogContent>
@@ -312,23 +310,23 @@ export function ComponentsPage() {
 
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="outline">Open Alert Dialog</Button>
+                      <Button size="sm" variant="outline">Open Alert Dialog</Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
+                        <AlertDialogTitle className="text-lg">Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription className="text-sm">
                           This action cannot be undone. This will permanently delete your data.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction>Continue</AlertDialogAction>
+                        <AlertDialogCancel className="text-sm">Cancel</AlertDialogCancel>
+                        <AlertDialogAction className="text-sm">Continue</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
 
-                  <Button onClick={() => toast.success('Success notification', { description: 'This is a success toast' })}>
+                  <Button size="sm" onClick={() => toast.success('Success notification', { description: 'This is a success toast' })}>
                     Show Toast
                   </Button>
                 </div>
@@ -336,51 +334,51 @@ export function ComponentsPage() {
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Avatar & Skeleton</h2>
-              <p className="text-muted-foreground">User avatars and loading states</p>
+              <h2 className="text-2xl font-semibold mb-1">Avatar & Skeleton</h2>
+              <p className="text-sm text-muted-foreground">User avatars and loading states</p>
             </div>
             <Card>
-              <CardContent className="p-6">
-                <div className="flex flex-wrap gap-6 items-center">
-                  <Avatar>
-                    <AvatarFallback>JD</AvatarFallback>
+              <CardContent className="p-4">
+                <div className="flex flex-wrap gap-4 items-center">
+                  <Avatar className="h-9 w-9">
+                    <AvatarFallback className="text-xs">JD</AvatarFallback>
                   </Avatar>
-                  <Avatar className="h-12 w-12">
-                    <AvatarFallback>AB</AvatarFallback>
+                  <Avatar className="h-10 w-10">
+                    <AvatarFallback className="text-xs">AB</AvatarFallback>
                   </Avatar>
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-[250px]" />
-                    <Skeleton className="h-4 w-[200px]" />
+                  <div className="space-y-1.5">
+                    <Skeleton className="h-3 w-[200px]" />
+                    <Skeleton className="h-3 w-[160px]" />
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <h2 className="text-3xl font-semibold mb-2">Cards</h2>
-              <p className="text-muted-foreground">Content containers</p>
+              <h2 className="text-2xl font-semibold mb-1">Cards</h2>
+              <p className="text-sm text-muted-foreground">Content containers</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
               <Card>
-                <CardHeader>
-                  <CardTitle>Card Title</CardTitle>
-                  <CardDescription>Card description goes here</CardDescription>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base">Card Title</CardTitle>
+                  <CardDescription className="text-xs">Card description goes here</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">Card content goes here</p>
+                  <p className="text-sm text-muted-foreground">Card content goes here</p>
                 </CardContent>
               </Card>
               <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle>Hover Card</CardTitle>
-                  <CardDescription>This card has hover effects</CardDescription>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base">Hover Card</CardTitle>
+                  <CardDescription className="text-xs">This card has hover effects</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">Hover over this card to see the effect</p>
+                  <p className="text-sm text-muted-foreground">Hover over this card to see the effect</p>
                 </CardContent>
               </Card>
             </div>

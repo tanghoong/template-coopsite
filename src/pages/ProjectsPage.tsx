@@ -63,60 +63,60 @@ const projects = [
 export function ProjectsPage() {
   return (
     <div className="flex flex-col">
-      <section className="py-12 md:py-16 lg:py-24 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
-        <div className="container px-4 md:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
+      <section className="py-8 md:py-12 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
+        <div className="container px-3 md:px-4">
+          <div className="max-w-3xl mx-auto text-center space-y-3">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight">
               Our Projects
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed">
+            <p className="text-sm md:text-base text-primary-foreground/90">
               Showcasing successful implementations and transformative solutions for our clients
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 lg:py-24 bg-background">
-        <div className="container px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <section className="py-8 md:py-12 bg-background">
+        <div className="container px-3 md:px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
             {projects.map((project, index) => (
               <Card key={index} className="overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-200">
-                <div className="h-48" style={{ background: project.image }} />
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-start justify-between gap-4">
+                <div className="h-32 md:h-40" style={{ background: project.image }} />
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-xl font-semibold mb-1">{project.title}</h3>
-                      <p className="text-sm text-muted-foreground">{project.client}</p>
+                      <h3 className="text-base font-semibold mb-0.5">{project.title}</h3>
+                      <p className="text-xs text-muted-foreground">{project.client}</p>
                     </div>
-                    <Badge variant="secondary" className="flex-shrink-0">
+                    <Badge variant="secondary" className="text-xs flex-shrink-0">
                       {project.category}
                     </Badge>
                   </div>
 
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Calendar className="w-4 h-4" weight="bold" />
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Calendar className="w-3.5 h-3.5" weight="bold" />
                     <span>{project.year}</span>
                   </div>
 
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground">
                     {project.description}
                   </p>
 
                   <div>
-                    <h4 className="font-semibold text-sm mb-2">Key Results:</h4>
+                    <h4 className="font-semibold text-xs mb-1.5">Key Results:</h4>
                     <ul className="space-y-1">
                       {project.results.map((result, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <div className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                        <li key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <div className="w-1 h-1 rounded-full bg-accent flex-shrink-0" />
                           {result}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <Button variant="outline" className="w-full gap-2 mt-4">
+                  <Button variant="outline" size="sm" className="w-full gap-1.5 h-8 mt-2">
                     View Case Study
-                    <ArrowRight className="w-4 h-4" weight="bold" />
+                    <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                   </Button>
                 </CardContent>
               </Card>
@@ -125,17 +125,17 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 lg:py-24 bg-muted/50">
-        <div className="container px-4 md:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
+      <section className="py-8 md:py-12 bg-muted/50">
+        <div className="container px-3 md:px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
             Start Your Success Story
           </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-muted-foreground mb-5 max-w-xl mx-auto">
             Join our growing list of satisfied clients and let us help you achieve your business goals
           </p>
-          <Button size="lg" className="gap-2 hover:gap-3 transition-all duration-200">
+          <Button size="default" className="gap-2 hover:gap-3 transition-all duration-200">
             Discuss Your Project
-            <ArrowRight className="w-5 h-5" weight="bold" />
+            <ArrowRight className="w-4 h-4" weight="bold" />
           </Button>
         </div>
       </section>

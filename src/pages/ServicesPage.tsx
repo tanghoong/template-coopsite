@@ -74,42 +74,42 @@ const services = [
 export function ServicesPage() {
   return (
     <div className="flex flex-col">
-      <section className="py-12 md:py-16 lg:py-24 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
-        <div className="container px-4 md:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
+      <section className="py-8 md:py-12 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
+        <div className="container px-3 md:px-4">
+          <div className="max-w-3xl mx-auto text-center space-y-3">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight">
               Our Services
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed">
+            <p className="text-sm md:text-base text-primary-foreground/90">
               Comprehensive solutions to support your business at every stage of growth
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 lg:py-24 bg-background">
-        <div className="container px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      <section className="py-8 md:py-12 bg-background">
+        <div className="container px-3 md:px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
             {services.map((service, index) => {
               const Icon = service.icon
               return (
                 <Card key={index} className="flex flex-col hover:shadow-lg hover:scale-[1.02] transition-all duration-200">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-accent" weight="bold" />
+                  <CardHeader className="pb-3">
+                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-3">
+                      <Icon className="w-5 h-5 text-accent" weight="bold" />
                     </div>
-                    <CardTitle className="text-xl">{service.title}</CardTitle>
+                    <CardTitle className="text-base">{service.title}</CardTitle>
                   </CardHeader>
-                  <CardContent className="flex-1 flex flex-col">
-                    <p className="text-muted-foreground leading-relaxed mb-6">
+                  <CardContent className="flex-1 flex flex-col pt-0">
+                    <p className="text-sm text-muted-foreground mb-4">
                       {service.description}
                     </p>
                     
-                    <div className="mb-6">
-                      <ul className="space-y-2">
+                    <div className="mb-4">
+                      <ul className="space-y-1.5">
                         {service.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                          <li key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <div className="w-1 h-1 rounded-full bg-accent flex-shrink-0" />
                             {feature}
                           </li>
                         ))}
@@ -117,9 +117,9 @@ export function ServicesPage() {
                     </div>
 
                     <div className="mt-auto">
-                      <Button variant="outline" className="w-full gap-2">
+                      <Button variant="outline" size="sm" className="w-full gap-1.5 h-8">
                         Learn More
-                        <ArrowRight className="w-4 h-4" weight="bold" />
+                        <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                       </Button>
                     </div>
                   </CardContent>
@@ -130,17 +130,17 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 lg:py-24 bg-primary text-primary-foreground">
-        <div className="container px-4 md:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
+      <section className="py-8 md:py-12 bg-primary text-primary-foreground">
+        <div className="container px-3 md:px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
             Let's Discuss Your Project
           </h2>
-          <p className="text-lg md:text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-primary-foreground/90 mb-5 max-w-xl mx-auto">
             Schedule a consultation with our experts to explore how we can help achieve your goals
           </p>
-          <Button size="lg" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
+          <Button size="default" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
             Get in Touch
-            <ArrowRight className="w-5 h-5" weight="bold" />
+            <ArrowRight className="w-4 h-4" weight="bold" />
           </Button>
         </div>
       </section>

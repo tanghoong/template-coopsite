@@ -24,12 +24,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card backdrop-blur supports-[backdrop-filter]:bg-card/95">
-      <div className="container flex h-16 md:h-20 items-center justify-between px-4 md:px-6 lg:px-8">
+      <div className="container flex h-14 items-center justify-between px-3 md:px-4">
         <Link to="/" className="flex items-center gap-2 transition-transform hover:scale-105">
-          <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-primary rounded-lg">
-            <Building className="w-6 h-6 md:w-7 md:h-7 text-primary-foreground" weight="bold" />
+          <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-lg">
+            <Building className="w-5 h-5 text-primary-foreground" weight="bold" />
           </div>
-          <span className="font-semibold text-lg md:text-xl tracking-tight">CorpTemplate</span>
+          <span className="font-semibold text-base md:text-lg tracking-tight">CorpTemplate</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -50,30 +50,30 @@ export function Header() {
 
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon" className="h-10 w-10">
-              <List className="h-6 w-6" weight="bold" />
+            <Button variant="ghost" size="icon" className="h-8 w-8">
+              <List className="h-5 w-5" weight="bold" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[280px] sm:w-[350px] p-0">
+          <SheetContent side="left" className="w-[260px] p-0">
             <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between p-6 border-b">
+              <div className="flex items-center justify-between p-4 border-b">
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center justify-center w-10 h-10 bg-primary rounded-lg">
-                    <Building className="w-6 h-6 text-primary-foreground" weight="bold" />
+                  <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-lg">
+                    <Building className="w-5 h-5 text-primary-foreground" weight="bold" />
                   </div>
-                  <span className="font-semibold text-lg">CorpTemplate</span>
+                  <span className="font-semibold text-base">CorpTemplate</span>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-8 w-8"
+                  className="h-7 w-7"
                 >
-                  <X className="h-5 w-5" weight="bold" />
+                  <X className="h-4 w-4" weight="bold" />
                 </Button>
               </div>
-              <nav className="flex flex-col p-4 gap-2 flex-1 overflow-y-auto">
+              <nav className="flex flex-col p-3 gap-1 flex-1 overflow-y-auto">
                 {navItems.map((item) => {
                   const Icon = item.icon
                   return (
@@ -81,11 +81,11 @@ export function Header() {
                       <Button
                         variant={isActive(item.path) ? 'default' : 'ghost'}
                         className={cn(
-                          'w-full justify-start gap-3 h-12 text-base',
+                          'w-full justify-start gap-2 h-10 text-sm',
                           isActive(item.path) && 'font-semibold'
                         )}
                       >
-                        <Icon className="h-5 w-5" weight={isActive(item.path) ? 'fill' : 'regular'} />
+                        <Icon className="h-4 w-4" weight={isActive(item.path) ? 'fill' : 'regular'} />
                         {item.name}
                       </Button>
                     </Link>
