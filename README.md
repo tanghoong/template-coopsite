@@ -10,7 +10,10 @@ A modern, professional, and fully responsive corporate website template built wi
 - **Complete Page Set**: Pre-built pages for Home, About, Products, Services, Projects, and Contact
 - **Component Library**: Full integration with Shadcn/UI components
 - **SEO Optimized**: Proper meta tags and semantic HTML structure
-- **Production Ready**: Fully functional with no placeholder content
+- **Production Ready**: Fully functional with realistic placeholder content ready to replace
+- **Smart Navigation**: Automatic scroll-to-top on page changes for better UX
+- **Interactive News Ticker**: Pause on hover, touch-drag on mobile, clickable news items
+- **All Links Working**: Proper react-router integration for seamless SPA experience
 
 ## Pages Included
 
@@ -64,12 +67,13 @@ A modern, professional, and fully responsive corporate website template built wi
 - **Body**: Regular weight with relaxed line height (1.6)
 
 ### Key Components
-- Header with sticky navigation
-- Mobile slide-in menu from left
-- News ticker with auto-scroll
-- Hero slider with fade transitions
-- Feature cards with hover effects
-- Responsive footer with sitemap
+- Header with sticky navigation and active state highlighting
+- Mobile slide-in menu from left with smooth transitions
+- News ticker with auto-scroll, pause on hover, touch-drag support, and clickable items
+- Hero slider with fade transitions and manual/auto controls
+- Feature cards with hover effects and proper link integration
+- Responsive footer with improved hover states for better visibility
+- Automatic scroll-to-top on navigation between pages
 
 ## Installation
 
@@ -108,6 +112,34 @@ src/
 
 ## Customization Guide
 
+This template is designed to be easily customizable. All content can be replaced by searching and updating specific strings and data structures.
+
+### Quick Replacement Guide
+
+**Company Branding:**
+1. Search and replace "CorpTemplate" with your company name throughout the project
+2. Update the logo in `Header.tsx` and `Footer.tsx` (currently using Building icon)
+3. Update the page title in `index.html`
+
+**Contact Information:**
+1. Update addresses, phone, and email in `Footer.tsx`
+2. Update the same information in `ContactPage.tsx`
+3. Modify the contact form submission handler in `ContactPage.tsx`
+
+**Content Updates:**
+1. **News Ticker** (`NewsTicker.tsx`): Update the `newsItems` array with your announcements and links
+2. **Hero Slider** (`HeroSlider.tsx`): Modify the `slides` array with your messaging and CTAs
+3. **Features** (`FeaturesSection.tsx`): Replace feature descriptions and icons
+4. **Products** (`ProductsPage.tsx`): Update the `products` array with your offerings
+5. **Services** (`ServicesPage.tsx`): Modify the `services` array
+6. **Projects** (`ProjectsPage.tsx`): Replace the `projects` array with your case studies
+7. **About** (`AboutPage.tsx`): Update company story and values
+
+**Navigation:**
+1. Edit navigation items in `Header.tsx` (both desktop and mobile)
+2. Update footer links in `Footer.tsx`
+3. Add/remove routes in `App.tsx`
+
 ### Changing Colors
 Edit the CSS variables in `src/main.css`:
 
@@ -120,11 +152,34 @@ Edit the CSS variables in `src/main.css`:
 ```
 
 ### Updating Content
+This template is structured for easy content replacement:
+
 - **Company Name**: Search for "CorpTemplate" and replace globally
-- **Logo**: Modify the Building icon in `Header.tsx` or use an image
+- **Logo**: Modify the Building icon in `Header.tsx` or replace with `<img>` tag
 - **Contact Info**: Update in `Footer.tsx` and `ContactPage.tsx`
-- **News Ticker**: Edit messages in `NewsTicker.tsx`
-- **Hero Slides**: Modify slides array in `HeroSlider.tsx`
+- **News Ticker**: Edit `newsItems` array in `NewsTicker.tsx` (includes text and link for each item)
+- **Hero Slides**: Modify `slides` array in `HeroSlider.tsx` (title, slogan, CTA text, link, background)
+- **Features**: Update feature cards in `FeaturesSection.tsx`
+- **Products**: Edit `products` array in `ProductsPage.tsx`
+- **Services**: Modify `services` array in `ServicesPage.tsx`
+- **Projects**: Replace `projects` array in `ProjectsPage.tsx`
+- **About**: Update company story and values in `AboutPage.tsx`
+- **Statistics**: Change the stats numbers on HomePage.tsx
+
+### UX Enhancements Included
+
+**Scroll-to-Top on Navigation:**
+The app automatically scrolls to the top of the page when navigating between routes, preventing users from landing in the middle of a new page.
+
+**News Ticker Interactions:**
+- **Desktop**: Hover over the ticker to pause the animation; it resumes when you move away
+- **Mobile**: Touch and drag the ticker to scrub through items; animation pauses during drag and resumes smoothly after
+
+**Footer Link Visibility:**
+Footer links now change from muted gray to foreground color on hover, ensuring they're always clearly visible against the light background.
+
+**Internal Navigation:**
+All buttons and links that navigate within the site use react-router-dom's Link component for instant, SPA-style navigation without page reloads.
 
 ### Adding Pages
 1. Create new page component in `src/pages/`

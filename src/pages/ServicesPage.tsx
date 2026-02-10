@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Wrench, Code, ChartBar, Headset, CloudCheck, ShieldCheck } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
 
 const services = [
   {
@@ -138,10 +139,12 @@ export function ServicesPage() {
           <p className="text-sm md:text-base text-primary-foreground/90 mb-5 max-w-xl mx-auto">
             Schedule a consultation with our experts to explore how we can help achieve your goals
           </p>
-          <Button size="default" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
-            Get in Touch
-            <ArrowRight className="w-4 h-4" weight="bold" />
-          </Button>
+          <Link to="/contact">
+            <Button size="default" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
+              Get in Touch
+              <ArrowRight className="w-4 h-4" weight="bold" />
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

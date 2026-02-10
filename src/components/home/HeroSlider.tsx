@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, ArrowLeft, Circle } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
+import { Link } from 'react-router-dom'
 
 interface Slide {
   title: string
@@ -78,15 +79,16 @@ export function HeroSlider() {
                 {slide.slogan}
               </p>
               <div className="flex gap-3">
-                <Button
-                  size="default"
-                  variant="secondary"
-                  className="gap-2 hover:gap-3 transition-all duration-200 h-10 md:h-11 px-5"
-                  onClick={() => window.location.href = slide.ctaLink}
-                >
-                  {slide.ctaText}
-                  <ArrowRight className="w-4 h-4" weight="bold" />
-                </Button>
+                <Link to={slide.ctaLink}>
+                  <Button
+                    size="default"
+                    variant="secondary"
+                    className="gap-2 hover:gap-3 transition-all duration-200 h-10 md:h-11 px-5"
+                  >
+                    {slide.ctaText}
+                    <ArrowRight className="w-4 h-4" weight="bold" />
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Package, Cpu, CloudArrowUp, DeviceMobile } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
 
 const products = [
   {
@@ -110,10 +111,12 @@ export function ProductsPage() {
           <p className="text-sm md:text-base text-muted-foreground mb-5 max-w-xl mx-auto">
             Our team can build tailored products that perfectly match your unique business requirements
           </p>
-          <Button size="default" className="gap-2 hover:gap-3 transition-all duration-200">
-            Contact Sales
-            <ArrowRight className="w-4 h-4" weight="bold" />
-          </Button>
+          <Link to="/contact">
+            <Button size="default" className="gap-2 hover:gap-3 transition-all duration-200">
+              Contact Sales
+              <ArrowRight className="w-4 h-4" weight="bold" />
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

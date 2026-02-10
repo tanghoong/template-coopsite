@@ -20,11 +20,11 @@ This template provides multiple pages with routing, a responsive navigation syst
 - **Success criteria**: Logo is visible, navigation works on desktop, mobile menu slides smoothly from left
 
 ### News Ticker
-- **Functionality**: Auto-scrolling news/announcements banner below header
-- **Purpose**: Highlights important updates, announcements, or promotional messages
+- **Functionality**: Auto-scrolling news/announcements banner with pause on hover and touch dragging
+- **Purpose**: Highlights important updates, announcements, or promotional messages with interactive controls
 - **Trigger**: Displays automatically on page load
-- **Progression**: Text scrolls horizontally from right to left → Loops continuously → User can read updates passively
-- **Success criteria**: Smooth animation, readable text, no performance impact
+- **Progression**: Text scrolls horizontally from right to left → Loops continuously → User hovers to pause animation → User can touch-drag on mobile → Each item is clickable and navigates to related page → Animation resumes smoothly after interaction
+- **Success criteria**: Smooth animation, readable text, pause on hover works, touch dragging responsive on mobile, clickable links functional
 
 ### Hero Slider
 - **Functionality**: Full-width image/content carousel with title, slogan, and CTA button
@@ -41,18 +41,18 @@ This template provides multiple pages with routing, a responsive navigation syst
 - **Success criteria**: Responsive grid (1 col mobile, 3 cols desktop), clear visual hierarchy
 
 ### Multi-Page Routing
-- **Functionality**: Client-side routing for Home, About Us, Products, Projects, Services, and Contact pages
-- **Purpose**: Organizes content into logical sections typical of corporate sites
+- **Functionality**: Client-side routing for Home, About Us, Products, Projects, Services, and Contact pages with automatic scroll-to-top on navigation
+- **Purpose**: Organizes content into logical sections typical of corporate sites with smooth navigation experience
 - **Trigger**: User clicks navigation menu items
-- **Progression**: User clicks nav item → Route changes → New page content loads → URL updates
-- **Success criteria**: No page refresh, active nav state updates, all pages accessible
+- **Progression**: User clicks nav item → Route changes → Page automatically scrolls to top → New page content loads → URL updates → Active nav state highlights current page
+- **Success criteria**: No page refresh, active nav state updates, all pages accessible, automatic scroll to top on navigation, all internal links functional
 
 ### Footer
-- **Functionality**: Site footer with navigation links and copyright information
-- **Purpose**: Provides secondary navigation and legal/contact information
+- **Functionality**: Site footer with navigation links, contact information, and copyright
+- **Purpose**: Provides secondary navigation and legal/contact information with accessible link colors
 - **Trigger**: Visible at bottom of every page
-- **Progression**: User scrolls to bottom → Sees organized footer content → Can access quick links
-- **Success criteria**: Consistent across pages, links functional, copyright year dynamic
+- **Progression**: User scrolls to bottom → Sees organized footer content → Can access quick links → Hover states provide clear visual feedback with proper contrast
+- **Success criteria**: Consistent across pages, all links functional with proper hover colors (changes from muted to foreground for visibility), copyright year dynamic, all navigation links use react-router for SPA experience
 
 ### Component Showcase Page
 - **Functionality**: Dedicated page displaying all available Shadcn/UI components with examples
@@ -69,6 +69,10 @@ This template provides multiple pages with routing, a responsive navigation syst
 - **Large Screens**: Max-width container prevents excessive stretching on ultra-wide displays
 - **Empty Content**: Placeholder content and structure ready for customization
 - **Long Navigation**: Mobile menu scrollable if navigation items exceed viewport height
+- **News Ticker Interaction**: Pauses smoothly on hover, resumes after mouse leave; supports touch dragging on mobile with momentum
+- **Footer Link Visibility**: Hover states use foreground color instead of accent to ensure visibility on light backgrounds
+- **Navigation Scroll**: Automatically scrolls to page top when navigating between routes to prevent users landing mid-page
+- **Internal Links**: All CTA buttons and links use react-router-dom Link components for seamless SPA navigation without page reloads
 
 ## Design Direction
 
@@ -106,13 +110,14 @@ Typography should communicate clarity and professionalism while maintaining exce
 
 Animations should enhance usability and provide subtle feedback without distracting from content. Use motion purposefully to guide attention and confirm interactions.
 
-- **Navigation**: Mobile menu slides in from left with 300ms ease-out transition
+- **Navigation**: Mobile menu slides in from left with 300ms ease-out transition; automatic scroll to top on page navigation
 - **Hero Slider**: Smooth fade transitions between slides with 500ms duration
-- **News Ticker**: Continuous horizontal scroll at consistent speed (30px per second)
+- **News Ticker**: Continuous horizontal scroll at consistent speed (30s loop); pauses smoothly on hover; resumes with ease-out transition; supports touch dragging on mobile with smooth momentum
 - **Hover States**: Subtle scale (1.02) and shadow changes on cards with 200ms transition
-- **Page Transitions**: Fade-in content on route changes with 200ms delay
-- **CTA Buttons**: Background color shift and slight lift on hover (150ms ease)
+- **Page Transitions**: Fade-in content on route changes with 200ms delay; scroll position resets to top
+- **CTA Buttons**: Background color shift and slight lift on hover (150ms ease); gap animation on icon spacing
 - **Scroll Reveal**: Optional fade-in-up animation for sections as they enter viewport
+- **Footer Links**: Color transition from muted-foreground to foreground on hover (150ms duration)
 
 ## Component Selection
 

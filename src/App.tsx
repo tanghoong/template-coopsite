@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { Header } from '@/components/layout/Header'
 import { NewsTicker } from '@/components/layout/NewsTicker'
 import { Footer } from '@/components/layout/Footer'
@@ -11,9 +12,20 @@ import { ContactPage } from '@/pages/ContactPage'
 import { ComponentsPage } from '@/pages/ComponentsPage'
 import { Toaster } from '@/components/ui/sonner'
 
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Header />
         <NewsTicker />

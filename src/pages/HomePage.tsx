@@ -3,6 +3,7 @@ import { FeaturesSection } from '@/components/home/FeaturesSection'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { ArrowRight } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
 
 export function HomePage() {
   return (
@@ -23,10 +24,12 @@ export function HomePage() {
                 Our team of experts combines industry knowledge with cutting-edge technology to help 
                 businesses achieve their goals.
               </p>
-              <Button size="default" className="gap-2 hover:gap-3 transition-all duration-200">
-                Learn About Us
-                <ArrowRight className="w-4 h-4" weight="bold" />
-              </Button>
+              <Link to="/about">
+                <Button size="default" className="gap-2 hover:gap-3 transition-all duration-200">
+                  Learn About Us
+                  <ArrowRight className="w-4 h-4" weight="bold" />
+                </Button>
+              </Link>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Card>
@@ -66,10 +69,12 @@ export function HomePage() {
           <p className="text-sm md:text-base text-primary-foreground/90 mb-5 max-w-xl mx-auto">
             Contact us today to learn how we can help transform your business with our innovative solutions
           </p>
-          <Button size="default" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
-            Contact Us
-            <ArrowRight className="w-4 h-4" weight="bold" />
-          </Button>
+          <Link to="/contact">
+            <Button size="default" variant="secondary" className="gap-2 hover:gap-3 transition-all duration-200">
+              Contact Us
+              <ArrowRight className="w-4 h-4" weight="bold" />
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

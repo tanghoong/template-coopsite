@@ -41,7 +41,7 @@ export function Footer() {
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-xs text-muted-foreground hover:text-accent transition-colors duration-150"
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150"
                   >
                     {link.name}
                   </Link>
@@ -57,7 +57,7 @@ export function Footer() {
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-xs text-muted-foreground hover:text-accent transition-colors duration-150"
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150"
                   >
                     {link.name}
                   </Link>
@@ -92,10 +92,10 @@ export function Footer() {
             &copy; {currentYear} CorpTemplate. All rights reserved.
           </p>
           <div className="flex gap-4">
-            <a href="#" className="text-xs text-muted-foreground hover:text-accent transition-colors duration-150">
+            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150">
               Privacy Policy
             </a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-accent transition-colors duration-150">
+            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150">
               Terms of Service
             </a>
           </div>
