@@ -171,25 +171,18 @@ export function ContactPage() {
                         <div>
                           <p className="font-medium text-xs mb-0.5">Business Hours</p>
                           <p className="text-xs text-muted-foreground">
-                            Mon - Fri: 9:00 AM - 6:00 PM<br />
-                            Sat - Sun: Closed
+                            Monday: 9:00 AM - 6:00 PM<br />
+                            Tuesday: 9:00 AM - 6:00 PM<br />
+                            Wednesday: 9:00 AM - 6:00 PM<br />
+                            Thursday: 9:00 AM - 6:00 PM<br />
+                            Friday: 9:00 AM - 6:00 PM<br />
+                            Saturday: Closed<br />
+                            Sunday: Closed
                           </p>
                         </div>
                       </div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-accent text-accent-foreground">
-                <CardContent className="p-4">
-                  <h3 className="font-semibold text-base mb-1.5">Need Immediate Help?</h3>
-                  <p className="text-xs text-accent-foreground/90 mb-3">
-                    Our support team is available 24/7 for urgent matters.
-                  </p>
-                  <Button variant="secondary" size="sm" className="w-full h-8">
-                    Emergency Support
-                  </Button>
                 </CardContent>
               </Card>
             </div>
