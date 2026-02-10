@@ -12,22 +12,36 @@ export function NewsTicker() {
   const [isPaused, setIsPaused] = useState(false)
   const [dragOffset, setDragOffset] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const scrollerRef = useRef<HTMLDivElement>(null)
   const startXRef = useRef(0)
   const currentOffsetRef = useRef(0)
 
   const handleMouseEnter = () => {
+    if (scrollerRef.current) {
+      const computedStyle = window.getComputedStyle(scrollerRef.current)
+      const matrix = new WebKitCSSMatrix(computedStyle.transform)
+      const currentTranslateX = matrix.m41
+      scrollerRef.current.style.transform = `translateX(${currentTranslateX}px)`
+    }
     setIsPaused(true)
   }
 
   const handleMouseLeave = () => {
+    if (scrollerRef.current) {
+      scrollerRef.current.style.transform = ''
+    }
     setIsPaused(false)
   }
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (scrollerRef.current) {
+      const computedStyle = window.getComputedStyle(scrollerRef.current)
+      const matrix = new WebKitCSSMatrix(computedStyle.transform)
+      const currentTranslateX = matrix.m41
+      currentOffsetRef.current = currentTranslateX
+    }
     setIsDragging(true)
     startXRef.current = e.touches[0].clientX
-    currentOffsetRef.current = dragOffset
   }
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -39,6 +53,9 @@ export function NewsTicker() {
 
   const handleTouchEnd = () => {
     setIsDragging(false)
+    if (scrollerRef.current) {
+      scrollerRef.current.style.transform = ''
+    }
     setDragOffset(0)
   }
 
@@ -55,7 +72,6 @@ export function NewsTicker() {
 
   return (
     <div 
-      ref={containerRef}
       className="bg-accent text-accent-foreground overflow-hidden border-b select-none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -65,10 +81,11 @@ export function NewsTicker() {
     >
       <div className="relative flex h-8 items-center">
         <div 
+          ref={scrollerRef}
           className="flex gap-6 whitespace-nowrap"
           style={{
             animation: isPaused ? 'none' : 'scroll-left 30s linear infinite',
-            transform: `translateX(${dragOffset}px)`,
+            transform: isDragging ? `translateX(${dragOffset}px)` : undefined,
             transition: isDragging ? 'none' : 'transform 0.3s ease-out',
           }}
         >
