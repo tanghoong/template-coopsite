@@ -168,17 +168,27 @@ export function ContactPage() {
                         <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
                           <Clock className="w-4 h-4 text-accent" weight="bold" />
                         </div>
-                        <div>
-                          <p className="font-medium text-xs mb-0.5">Business Hours</p>
-                          <p className="text-xs text-muted-foreground">
-                            Monday: 9:00 AM - 6:00 PM<br />
-                            Tuesday: 9:00 AM - 6:00 PM<br />
-                            Wednesday: 9:00 AM - 6:00 PM<br />
-                            Thursday: 9:00 AM - 6:00 PM<br />
-                            Friday: 9:00 AM - 6:00 PM<br />
-                            Saturday: Closed<br />
-                            Sunday: Closed
-                          </p>
+                        <div className="w-full">
+                          <p className="font-medium text-xs mb-2">Business Hours</p>
+                          <div className="flex flex-col gap-1.5">
+                            {[
+                              { day: 'Monday', time: '9:00 AM - 6:00 PM' },
+                              { day: 'Tuesday', time: '9:00 AM - 6:00 PM' },
+                              { day: 'Wednesday', time: '9:00 AM - 6:00 PM' },
+                              { day: 'Thursday', time: '9:00 AM - 6:00 PM' },
+                              { day: 'Friday', time: '9:00 AM - 6:00 PM' },
+                              { day: 'Saturday', time: 'Closed' },
+                              { day: 'Sunday', time: 'Closed' },
+                            ].map(({ day, time }) => (
+                              <div
+                                key={day}
+                                className="flex items-center justify-between bg-muted/40 rounded-md px-2.5 py-1.5"
+                              >
+                                <span className="text-xs font-medium text-foreground">{day}</span>
+                                <span className="text-xs text-muted-foreground">{time}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </div>
