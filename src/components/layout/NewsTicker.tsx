@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 
 const newsItems = [
   { text: 'Welcome to our new corporate website template', link: '/about' },
@@ -17,19 +17,10 @@ export function NewsTicker() {
   const currentOffsetRef = useRef(0)
 
   const handleMouseEnter = () => {
-    if (scrollerRef.current) {
-      const computedStyle = window.getComputedStyle(scrollerRef.current)
-      const matrix = new WebKitCSSMatrix(computedStyle.transform)
-      const currentTranslateX = matrix.m41
-      scrollerRef.current.style.transform = `translateX(${currentTranslateX}px)`
-    }
     setIsPaused(true)
   }
 
   const handleMouseLeave = () => {
-    if (scrollerRef.current) {
-      scrollerRef.current.style.transform = ''
-    }
     setIsPaused(false)
   }
 
@@ -41,6 +32,7 @@ export function NewsTicker() {
       currentOffsetRef.current = currentTranslateX
     }
     setIsDragging(true)
+    setIsPaused(true)
     startXRef.current = e.touches[0].clientX
   }
 
@@ -53,22 +45,9 @@ export function NewsTicker() {
 
   const handleTouchEnd = () => {
     setIsDragging(false)
-    if (scrollerRef.current) {
-      scrollerRef.current.style.transform = ''
-    }
     setDragOffset(0)
+    setIsPaused(false)
   }
-
-  useEffect(() => {
-    if (isDragging) {
-      setIsPaused(true)
-    } else if (dragOffset !== 0) {
-      const timer = setTimeout(() => {
-        setIsPaused(false)
-      }, 300)
-      return () => clearTimeout(timer)
-    }
-  }, [isDragging, dragOffset])
 
   return (
     <div 
@@ -82,11 +61,10 @@ export function NewsTicker() {
       <div className="relative flex h-10 md:h-12 items-center">
         <div 
           ref={scrollerRef}
-          className="flex gap-6 whitespace-nowrap"
+          className="flex gap-6 whitespace-nowrap animate-scroll"
           style={{
-            animation: isPaused ? 'none' : 'scroll-left 60s linear infinite',
+            animationPlayState: isPaused ? 'paused' : 'running',
             transform: isDragging ? `translateX(${dragOffset}px)` : undefined,
-            transition: isDragging ? 'none' : 'transform 0.3s ease-out',
           }}
         >
           {[...newsItems, ...newsItems, ...newsItems].map((item, index) => (
