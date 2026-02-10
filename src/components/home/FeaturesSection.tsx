@@ -47,20 +47,20 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4">
           {features.map((feature, index) => {
             const Icon = feature.icon
             return (
               <Card
                 key={index}
-                className="group hover:shadow-lg hover:scale-[1.02] transition-all duration-200 border-border"
+                className="group hover:shadow-lg hover:scale-[1.02] transition-all duration-200 border-border h-full flex flex-col"
               >
-                <CardContent className="p-3 md:p-4 space-y-1.5 md:space-y-2">
+                <CardContent className="p-3 md:p-4 space-y-1.5 md:space-y-2 flex-1 flex flex-col">
                   <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:scale-110 transition-all duration-200">
                     <Icon className="w-4.5 h-4.5 md:w-5 md:h-5 text-foreground group-hover:text-accent-foreground" weight="bold" />
                   </div>
                   <h3 className="text-sm md:text-base font-semibold">{feature.title}</h3>
-                  <p className="text-xs md:text-sm text-muted-foreground leading-snug">{feature.description}</p>
+                  <p className="text-xs md:text-sm text-muted-foreground leading-snug flex-1">{feature.description}</p>
                 </CardContent>
               </Card>
             )

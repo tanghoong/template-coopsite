@@ -79,12 +79,12 @@ export function NewsTicker() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative flex h-7 md:h-8 items-center">
+      <div className="relative flex h-10 md:h-12 items-center">
         <div 
           ref={scrollerRef}
           className="flex gap-6 whitespace-nowrap"
           style={{
-            animation: isPaused ? 'none' : 'scroll-left 30s linear infinite',
+            animation: isPaused ? 'none' : 'scroll-left 60s linear infinite',
             transform: isDragging ? `translateX(${dragOffset}px)` : undefined,
             transition: isDragging ? 'none' : 'transform 0.3s ease-out',
           }}
