@@ -7,13 +7,15 @@ A modern, professional, and fully responsive corporate website template built wi
 - **Modern Tech Stack**: Built with React 19, TypeScript, and Vite for optimal performance
 - **Professional Design**: Clean, corporate aesthetic with a sophisticated color palette
 - **Mobile-First Responsive**: Seamlessly adapts to all screen sizes with special mobile navigation
-- **Complete Page Set**: Pre-built pages for Home, About, Products, Services, Projects, and Contact
+- **Complete Page Set**: Pre-built pages for Home, About, Products, Services, Projects, Contact, Privacy Policy, Terms of Service, 404, and 500 error pages
 - **Component Library**: Full integration with Shadcn/UI components
 - **SEO Optimized**: Proper meta tags and semantic HTML structure
 - **Production Ready**: Fully functional with realistic placeholder content ready to replace
 - **Smart Navigation**: Automatic scroll-to-top on page changes for better UX
 - **Interactive News Ticker**: Pause on hover, touch-drag on mobile, clickable news items
 - **All Links Working**: Proper react-router integration for seamless SPA experience
+- **Legal Pages Included**: Privacy Policy and Terms of Service templates ready for customization
+- **Error Handling**: Professional 404 and 500 error pages with helpful navigation
 
 ## Pages Included
 
@@ -52,6 +54,30 @@ A modern, professional, and fully responsive corporate website template built wi
    - Live examples of all Shadcn/UI components
    - Interactive demonstrations
    - Reference for developers
+
+8. **Privacy Policy**
+   - Comprehensive privacy policy template
+   - GDPR-ready sections
+   - Data collection and usage information
+   - User rights and choices
+
+9. **Terms of Service**
+   - Complete terms of service template
+   - User agreements and licensing
+   - Liability and warranty disclaimers
+   - Legal compliance ready
+
+10. **404 Not Found**
+    - User-friendly error page
+    - Quick navigation links
+    - Search assistance
+    - Modern, on-brand design
+
+11. **500 Server Error**
+    - Professional error handling
+    - Troubleshooting suggestions
+    - Contact support options
+    - Error tracking information
 
 ## Design System
 
@@ -104,7 +130,11 @@ src/
 │   ├── ServicesPage.tsx
 │   ├── ProjectsPage.tsx
 │   ├── ContactPage.tsx
-│   └── ComponentsPage.tsx
+│   ├── ComponentsPage.tsx
+│   ├── PrivacyPolicyPage.tsx   # Privacy policy
+│   ├── TermsOfServicePage.tsx  # Terms of service
+│   ├── NotFoundPage.tsx        # 404 error page
+│   └── ServerErrorPage.tsx     # 500 error page
 ├── App.tsx                     # Main app with routing
 ├── index.css                   # Custom styles
 └── main.css                    # Theme configuration
@@ -165,6 +195,8 @@ This template is structured for easy content replacement:
 - **Projects**: Replace `projects` array in `ProjectsPage.tsx`
 - **About**: Update company story and values in `AboutPage.tsx`
 - **Statistics**: Change the stats numbers on HomePage.tsx
+- **Privacy Policy**: Customize privacy practices in `PrivacyPolicyPage.tsx`
+- **Terms of Service**: Update terms and legal information in `TermsOfServicePage.tsx`
 
 ### UX Enhancements Included
 
@@ -186,6 +218,18 @@ All buttons and links that navigate within the site use react-router-dom's Link 
 2. Add route in `src/App.tsx`
 3. Update navigation in `src/components/layout/Header.tsx`
 4. Add footer link in `src/components/layout/Footer.tsx`
+
+### Error Pages
+The template includes professional error pages:
+- **404 Not Found**: Automatically shown for non-existent routes with helpful navigation links
+- **500 Server Error**: Available at `/500` for server-side error handling with troubleshooting tips
+
+### Legal Pages
+Included privacy policy and terms of service templates:
+- Comprehensive sections covering common legal requirements
+- GDPR-ready privacy policy structure
+- Easy to customize with your specific policies
+- Linked in footer for easy access
 
 ### Mobile Navigation
 The template includes a fully responsive mobile menu that slides in from the left side. The breakpoint is set at 768px (md breakpoint in Tailwind).

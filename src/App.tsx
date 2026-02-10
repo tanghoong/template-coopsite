@@ -10,6 +10,10 @@ import { ServicesPage } from '@/pages/ServicesPage'
 import { ProjectsPage } from '@/pages/ProjectsPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { ComponentsPage } from '@/pages/ComponentsPage'
+import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
+import { TermsOfServicePage } from '@/pages/TermsOfServicePage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
+import { ServerErrorPage } from '@/pages/ServerErrorPage'
 import { Toaster } from '@/components/ui/sonner'
 
 function ScrollToTop() {
@@ -38,6 +42,10 @@ function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/components" element={<ComponentsPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+            <Route path="/500" element={<ServerErrorPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />

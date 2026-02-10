@@ -14,6 +14,10 @@ const footerLinks = {
     { name: 'Services', path: '/services' },
     { name: 'Components', path: '/components' },
   ],
+  legal: [
+    { name: 'Privacy Policy', path: '/privacy-policy' },
+    { name: 'Terms of Service', path: '/terms-of-service' },
+  ],
 }
 
 export function Footer() {
@@ -93,12 +97,15 @@ export function Footer() {
             &copy; {currentYear} CorpTemplate. All rights reserved.
           </p>
           <div className="flex gap-4">
-            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150">
-              Terms of Service
-            </a>
+            {footerLinks.legal.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150"
+              >
+                {link.name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
