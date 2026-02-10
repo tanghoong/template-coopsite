@@ -60,7 +60,7 @@ export function HeroSlider() {
   }
 
   return (
-    <div className="relative w-full h-[400px] md:h-[500px] overflow-hidden">
+    <div className="relative w-full h-[320px] md:h-[500px] overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -71,19 +71,19 @@ export function HeroSlider() {
           style={{ background: slide.background }}
         >
           <div className="container h-full flex items-center px-3 md:px-4">
-            <div className="max-w-2xl space-y-4 md:space-y-5">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-tight">
+            <div className="max-w-2xl space-y-2.5 md:space-y-5">
+              <h1 className="text-2xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-tight">
                 {slide.title}
               </h1>
-              <p className="text-base md:text-lg text-white/90 leading-relaxed">
+              <p className="text-sm md:text-lg text-white/90 leading-snug md:leading-relaxed">
                 {slide.slogan}
               </p>
-              <div className="flex gap-3">
+              <div className="flex gap-2.5">
                 <Link to={slide.ctaLink}>
                   <Button
                     size="default"
                     variant="secondary"
-                    className="gap-2 hover:gap-3 transition-all duration-200 h-10 md:h-11 px-5"
+                    className="gap-2 hover:gap-3 transition-all duration-200 h-9 md:h-11 px-4 md:px-5 text-sm"
                   >
                     {slide.ctaText}
                     <ArrowRight className="w-4 h-4" weight="bold" />
@@ -97,21 +97,21 @@ export function HeroSlider() {
 
       <button
         onClick={prevSlide}
-        className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
         aria-label="Previous slide"
       >
-        <ArrowLeft className="w-5 h-5" weight="bold" />
+        <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
       </button>
 
       <button
         onClick={nextSlide}
-        className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
         aria-label="Next slide"
       >
-        <ArrowRight className="w-5 h-5" weight="bold" />
+        <ArrowRight className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
       </button>
 
-      <div className="absolute bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
+      <div className="absolute bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 md:gap-2">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -121,7 +121,7 @@ export function HeroSlider() {
           >
             <Circle
               className={cn(
-                'w-2 h-2 md:w-2.5 md:h-2.5 transition-all duration-200',
+                'w-1.5 h-1.5 md:w-2.5 md:h-2.5 transition-all duration-200',
                 index === currentSlide ? 'text-white' : 'text-white/40'
               )}
               weight={index === currentSlide ? 'fill' : 'regular'}

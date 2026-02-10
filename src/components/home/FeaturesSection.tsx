@@ -36,18 +36,18 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="py-8 md:py-12 bg-background">
+    <section className="py-6 md:py-12 bg-background">
       <div className="container px-3 md:px-4">
-        <div className="max-w-2xl mx-auto text-center mb-8 md:mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-2">
+        <div className="max-w-2xl mx-auto text-center mb-5 md:mb-10">
+          <h2 className="text-xl md:text-3xl font-semibold tracking-tight mb-1.5 md:mb-2">
             Why Choose Us
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground">
+          <p className="text-xs md:text-base text-muted-foreground">
             Discover the advantages that set us apart and drive success for our clients
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4">
           {features.map((feature, index) => {
             const Icon = feature.icon
             return (
@@ -55,12 +55,12 @@ export function FeaturesSection() {
                 key={index}
                 className="group hover:shadow-lg hover:scale-[1.02] transition-all duration-200 border-border"
               >
-                <CardContent className="p-4 space-y-2">
-                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:scale-110 transition-all duration-200">
-                    <Icon className="w-5 h-5 text-foreground group-hover:text-accent-foreground" weight="bold" />
+                <CardContent className="p-3 md:p-4 space-y-1.5 md:space-y-2">
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:scale-110 transition-all duration-200">
+                    <Icon className="w-4.5 h-4.5 md:w-5 md:h-5 text-foreground group-hover:text-accent-foreground" weight="bold" />
                   </div>
-                  <h3 className="text-base font-semibold">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  <h3 className="text-sm md:text-base font-semibold">{feature.title}</h3>
+                  <p className="text-xs md:text-sm text-muted-foreground leading-snug">{feature.description}</p>
                 </CardContent>
               </Card>
             )
