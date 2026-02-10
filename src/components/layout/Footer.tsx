@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Building, Envelope, MapPin, Phone } from '@phosphor-icons/react'
+import { Building, Envelope, MapPin, Phone, ArrowRight } from '@phosphor-icons/react'
 import { Separator } from '@/components/ui/separator'
+import { Button } from '@/components/ui/button'
 
 const footerLinks = {
   company: [
@@ -98,6 +99,31 @@ export function Footer() {
             <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150">
               Terms of Service
             </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t bg-foreground">
+        <div className="container px-3 md:px-4 py-6 md:py-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-center md:text-left">
+              <h3 className="text-lg md:text-xl font-semibold text-background mb-1">
+                Need a Website for Your Business?
+              </h3>
+              <p className="text-xs md:text-sm text-background/80">
+                Get started today with our professional website solutions
+              </p>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="bg-background text-foreground hover:bg-background/90 transition-all duration-200 group"
+            >
+              <a href="/contact" className="flex items-center gap-2">
+                Register Now
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" weight="bold" />
+              </a>
+            </Button>
           </div>
         </div>
       </div>
