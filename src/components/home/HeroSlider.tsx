@@ -95,39 +95,41 @@ export function HeroSlider() {
         </div>
       ))}
 
-      <button
-        onClick={prevSlide}
-        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
-        aria-label="Previous slide"
-      >
-        <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
-      </button>
+      <div className="absolute bottom-3 md:bottom-5 left-0 right-0 flex items-center justify-between px-2 md:px-4">
+        <button
+          onClick={prevSlide}
+          className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+          aria-label="Previous slide"
+        >
+          <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
+        </button>
 
-      <button
-        onClick={nextSlide}
-        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
-        aria-label="Next slide"
-      >
-        <ArrowRight className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
-      </button>
+        <div className="flex gap-1.5 md:gap-2">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className="group"
+              aria-label={`Go to slide ${index + 1}`}
+            >
+              <Circle
+                className={cn(
+                  'w-1.5 h-1.5 md:w-2.5 md:h-2.5 transition-all duration-200',
+                  index === currentSlide ? 'text-white' : 'text-white/40'
+                )}
+                weight={index === currentSlide ? 'fill' : 'regular'}
+              />
+            </button>
+          ))}
+        </div>
 
-      <div className="absolute bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 md:gap-2">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className="group"
-            aria-label={`Go to slide ${index + 1}`}
-          >
-            <Circle
-              className={cn(
-                'w-1.5 h-1.5 md:w-2.5 md:h-2.5 transition-all duration-200',
-                index === currentSlide ? 'text-white' : 'text-white/40'
-              )}
-              weight={index === currentSlide ? 'fill' : 'regular'}
-            />
-          </button>
-        ))}
+        <button
+          onClick={nextSlide}
+          className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 flex items-center justify-center text-white"
+          aria-label="Next slide"
+        >
+          <ArrowRight className="w-4 h-4 md:w-5 md:h-5" weight="bold" />
+        </button>
       </div>
     </div>
   )

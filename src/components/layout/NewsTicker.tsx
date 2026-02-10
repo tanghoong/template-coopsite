@@ -79,7 +79,7 @@ export function NewsTicker() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative flex h-8 items-center">
+      <div className="relative flex h-7 md:h-8 items-center">
         <div 
           ref={scrollerRef}
           className="flex gap-6 whitespace-nowrap"
