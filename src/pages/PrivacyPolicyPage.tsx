@@ -89,9 +89,51 @@ export function PrivacyPolicyPage() {
 
           <section>
             <h2 className="text-2xl font-semibold mb-4">Cookies and Tracking Technologies</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              We use cookies and similar tracking technologies to track activity on our website and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our website.
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              We use cookies and similar tracking technologies to enhance your experience on our website, analyze usage patterns, and personalize content. Our cookie consent banner allows you to manage your preferences for different types of cookies.
             </p>
+            
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-xl font-medium mb-2">Types of Cookies We Use</h3>
+                <div className="space-y-3">
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-1">Necessary Cookies</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Essential for the website to function properly. These cookies enable core functionality such as security, network management, and accessibility. They are always active and cannot be disabled.
+                    </p>
+                  </div>
+                  
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-1">Functional Cookies</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Enable enhanced functionality and personalization, such as remembering your preferences and settings. These cookies help us provide you with a more personalized experience.
+                    </p>
+                  </div>
+                  
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-1">Analytics Cookies</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Help us understand how visitors interact with our website by collecting and reporting information anonymously. This data helps us improve our website and services.
+                    </p>
+                  </div>
+                  
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-1">Marketing Cookies</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Used to track visitors across websites to display relevant and engaging advertisements. These cookies help us deliver personalized marketing content that may be of interest to you.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="text-xl font-medium mb-2">Managing Your Cookie Preferences</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  You can manage your cookie preferences at any time by clicking on the "Cookie Settings" link in the footer of our website. You can also configure your browser to refuse all cookies or to indicate when a cookie is being sent. However, please note that if you disable necessary cookies, some features of our website may not function properly.
+                </p>
+              </div>
+            </div>
           </section>
 
           <section>

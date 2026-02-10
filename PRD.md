@@ -55,11 +55,18 @@ This template provides multiple pages with routing, a responsive navigation syst
 - **Success criteria**: Consistent across pages, all links functional with proper hover colors (changes from muted to foreground for visibility), copyright year dynamic, all navigation links use react-router for SPA experience
 
 ### Component Showcase Page
-- **Functionality**: Dedicated page displaying all available Shadcn/UI components with examples
+- **Functionality**: Dedicated page displaying all available Shadcn/UI components with examples, including cookie consent demo
 - **Purpose**: Serves as a reference guide for developers extending the template
 - **Trigger**: Accessed via special route or footer link
-- **Progression**: User navigates to showcase → Sees categorized components → Can view implementation examples
-- **Success criteria**: All major components visible, organized by category, copy-ready code examples
+- **Progression**: User navigates to showcase → Sees categorized components → Can view implementation examples → Can test cookie consent management
+- **Success criteria**: All major components visible, organized by category, copy-ready code examples, cookie consent demo functional
+
+### Cookie Consent Management
+- **Functionality**: GDPR-compliant cookie consent banner with granular preference controls
+- **Purpose**: Ensures legal compliance and provides users control over their privacy preferences
+- **Trigger**: Displays on first visit if no consent has been recorded
+- **Progression**: Banner appears at bottom of page → User can Accept All, Reject All, or Customize → Customize opens preference dialog with four categories (Necessary, Functional, Analytics, Marketing) → User toggles preferences → Saves and dismisses banner → Preferences persist across sessions → User can update via "Cookie Settings" link in footer
+- **Success criteria**: Banner appears on first visit only, preferences persist, manage preferences dialog functional, reset capability works, integration with Privacy Policy page
 
 ## Edge Case Handling
 
@@ -73,6 +80,8 @@ This template provides multiple pages with routing, a responsive navigation syst
 - **Footer Link Visibility**: Hover states use foreground color instead of accent to ensure visibility on light backgrounds
 - **Navigation Scroll**: Automatically scrolls to page top when navigating between routes to prevent users landing mid-page
 - **Internal Links**: All CTA buttons and links use react-router-dom Link components for seamless SPA navigation without page reloads
+- **Cookie Consent Persistence**: Preferences stored in localStorage and persist across sessions; banner only appears if no consent recorded
+- **Cookie Preference Updates**: Users can modify preferences anytime via footer link; component demonstrates current status in showcase page
 
 ## Design Direction
 

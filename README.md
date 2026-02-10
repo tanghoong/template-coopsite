@@ -13,6 +13,7 @@ A modern, professional, and fully responsive corporate website template built wi
 - **Production Ready**: Fully functional with realistic placeholder content ready to replace
 - **Smart Navigation**: Automatic scroll-to-top on page changes for better UX
 - **Interactive News Ticker**: Pause on hover, touch-drag on mobile, clickable news items
+- **Cookie Consent Management**: GDPR-compliant cookie banner with granular preferences
 - **All Links Working**: Proper react-router integration for seamless SPA experience
 - **Legal Pages Included**: Privacy Policy and Terms of Service templates ready for customization
 - **Error Handling**: Professional 404 and 500 error pages with helpful navigation
@@ -53,12 +54,14 @@ A modern, professional, and fully responsive corporate website template built wi
 7. **Component Showcase**
    - Live examples of all Shadcn/UI components
    - Interactive demonstrations
+   - Cookie consent management demo
    - Reference for developers
 
 8. **Privacy Policy**
    - Comprehensive privacy policy template
    - GDPR-ready sections
    - Data collection and usage information
+   - Detailed cookie policy information
    - User rights and choices
 
 9. **Terms of Service**
@@ -96,9 +99,10 @@ A modern, professional, and fully responsive corporate website template built wi
 - Header with sticky navigation and active state highlighting
 - Mobile slide-in menu from left with smooth transitions
 - News ticker with auto-scroll, pause on hover, touch-drag support, and clickable items
+- Cookie consent banner with granular preferences management (GDPR-compliant)
 - Hero slider with fade transitions and manual/auto controls
 - Feature cards with hover effects and proper link integration
-- Responsive footer with improved hover states for better visibility
+- Responsive footer with improved hover states and cookie settings link
 - Automatic scroll-to-top on navigation between pages
 
 ## Installation
@@ -116,13 +120,18 @@ npm run dev
 src/
 ├── components/
 │   ├── layout/
-│   │   ├── Header.tsx          # Main navigation header
-│   │   ├── Footer.tsx          # Site footer
-│   │   └── NewsTicker.tsx      # Auto-scrolling news banner
+│   │   ├── Header.tsx               # Main navigation header
+│   │   ├── Footer.tsx               # Site footer with cookie settings
+│   │   ├── NewsTicker.tsx           # Auto-scrolling news banner
+│   │   ├── CookieConsentBanner.tsx  # Cookie consent banner
+│   │   └── CookiePreferencesDialog.tsx # Cookie preferences modal
 │   ├── home/
-│   │   ├── HeroSlider.tsx      # Homepage hero carousel
-│   │   └── FeaturesSection.tsx # Features grid
-│   └── ui/                     # Shadcn/UI components
+│   │   ├── HeroSlider.tsx           # Homepage hero carousel
+│   │   └── FeaturesSection.tsx      # Features grid
+│   └── ui/                          # Shadcn/UI components
+├── hooks/
+│   ├── use-mobile.ts                # Mobile detection hook
+│   └── use-cookie-consent.ts        # Cookie consent management
 ├── pages/
 │   ├── HomePage.tsx
 │   ├── AboutPage.tsx
@@ -130,14 +139,14 @@ src/
 │   ├── ServicesPage.tsx
 │   ├── ProjectsPage.tsx
 │   ├── ContactPage.tsx
-│   ├── ComponentsPage.tsx
-│   ├── PrivacyPolicyPage.tsx   # Privacy policy
-│   ├── TermsOfServicePage.tsx  # Terms of service
-│   ├── NotFoundPage.tsx        # 404 error page
-│   └── ServerErrorPage.tsx     # 500 error page
-├── App.tsx                     # Main app with routing
-├── index.css                   # Custom styles
-└── main.css                    # Theme configuration
+│   ├── ComponentsPage.tsx           # Includes cookie demo
+│   ├── PrivacyPolicyPage.tsx        # Privacy policy with cookie info
+│   ├── TermsOfServicePage.tsx       # Terms of service
+│   ├── NotFoundPage.tsx             # 404 error page
+│   └── ServerErrorPage.tsx          # 500 error page
+├── App.tsx                          # Main app with routing
+├── index.css                        # Custom styles
+└── main.css                         # Theme configuration
 ```
 
 ## Customization Guide
@@ -200,6 +209,14 @@ This template is structured for easy content replacement:
 
 ### UX Enhancements Included
 
+**Cookie Consent Management:**
+- GDPR-compliant cookie consent banner on first visit
+- Granular control over four cookie categories: Necessary, Functional, Analytics, Marketing
+- Persistent preferences using localStorage
+- "Cookie Settings" link in footer for preference updates
+- Integration with Privacy Policy page
+- Reset functionality for testing and demonstrations
+
 **Scroll-to-Top on Navigation:**
 The app automatically scrolls to the top of the page when navigating between routes, preventing users from landing in the middle of a new page.
 
@@ -245,6 +262,7 @@ Visit `/components` route to see all available Shadcn/UI components with live ex
 - Dialogs and alerts
 - Progress indicators
 - Avatars and skeletons
+- Cookie consent management
 - And more...
 
 ## SEO & Metadata

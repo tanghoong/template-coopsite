@@ -30,12 +30,16 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { toast } from 'sonner'
-import { CheckCircle, Info, Warning } from '@phosphor-icons/react'
+import { CheckCircle, Info, Warning, Cookie } from '@phosphor-icons/react'
+import { useCookieConsent } from '@/hooks/use-cookie-consent'
+import { CookiePreferencesDialog } from '@/components/layout/CookiePreferencesDialog'
 
 export function ComponentsPage() {
   const [sliderValue, setSliderValue] = useState([50])
   const [switchValue, setSwitchValue] = useState(false)
   const [progress, setProgress] = useState(66)
+  const [showCookiePreferences, setShowCookiePreferences] = useState(false)
+  const { consent, resetConsent } = useCookieConsent()
 
   return (
     <div className="flex flex-col">
@@ -384,8 +388,79 @@ export function ComponentsPage() {
             </div>
           </div>
 
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-2xl font-semibold mb-1">Cookie Consent</h2>
+              <p className="text-sm text-muted-foreground">Cookie consent banner and preferences management</p>
+            </div>
+            <Card>
+              <CardContent className="p-4 space-y-4">
+                <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                  <Cookie className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" weight="duotone" />
+                  <div className="flex-1 space-y-2">
+                    <div>
+                      <h4 className="text-sm font-semibold">Current Status</h4>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {consent?.hasResponded 
+                          ? 'Cookie preferences have been set' 
+                          : 'Cookie consent banner is currently active'}
+                      </p>
+                    </div>
+                    {consent?.hasResponded && (
+                      <div className="space-y-1">
+                        <p className="text-xs font-medium">Active Preferences:</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {consent.preferences.necessary && (
+                            <Badge variant="default" className="text-xs">Necessary</Badge>
+                          )}
+                          {consent.preferences.functional && (
+                            <Badge variant="secondary" className="text-xs">Functional</Badge>
+                          )}
+                          {consent.preferences.analytics && (
+                            <Badge variant="secondary" className="text-xs">Analytics</Badge>
+                          )}
+                          {consent.preferences.marketing && (
+                            <Badge variant="secondary" className="text-xs">Marketing</Badge>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                <Separator />
+                
+                <div className="flex flex-wrap gap-2">
+                  <Button 
+                    size="sm" 
+                    onClick={() => setShowCookiePreferences(true)}
+                  >
+                    Manage Preferences
+                  </Button>
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    onClick={() => {
+                      resetConsent()
+                      toast.success('Cookie preferences reset', {
+                        description: 'The cookie consent banner will appear again'
+                      })
+                    }}
+                  >
+                    Reset Consent
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
         </div>
       </section>
+
+      <CookiePreferencesDialog
+        open={showCookiePreferences}
+        onOpenChange={setShowCookiePreferences}
+      />
     </div>
   )
 }

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Building, Envelope, MapPin, Phone, ArrowRight } from '@phosphor-icons/react'
+import { Building, Envelope, MapPin, Phone, ArrowRight, Cookie } from '@phosphor-icons/react'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
+import { useState } from 'react'
+import { CookiePreferencesDialog } from '@/components/layout/CookiePreferencesDialog'
 
 const footerLinks = {
   company: [
@@ -22,6 +24,7 @@ const footerLinks = {
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
+  const [showCookiePreferences, setShowCookiePreferences] = useState(false)
 
   return (
     <footer className="bg-card border-t mt-auto">
@@ -96,7 +99,7 @@ export function Footer() {
           <p className="text-xs text-muted-foreground text-center md:text-left">
             &copy; {currentYear} CorpTemplate. All rights reserved.
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-4 items-center">
             {footerLinks.legal.map((link) => (
               <Link
                 key={link.path}
@@ -106,6 +109,14 @@ export function Footer() {
                 {link.name}
               </Link>
             ))}
+            <button
+              onClick={() => setShowCookiePreferences(true)}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-150 flex items-center gap-1"
+              aria-label="Manage cookie preferences"
+            >
+              <Cookie className="w-3.5 h-3.5" weight="bold" />
+              Cookie Settings
+            </button>
           </div>
         </div>
       </div>
@@ -134,6 +145,11 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      <CookiePreferencesDialog
+        open={showCookiePreferences}
+        onOpenChange={setShowCookiePreferences}
+      />
     </footer>
   )
 }

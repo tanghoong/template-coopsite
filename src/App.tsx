@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Header } from '@/components/layout/Header'
 import { NewsTicker } from '@/components/layout/NewsTicker'
 import { Footer } from '@/components/layout/Footer'
+import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner'
 import { HomePage } from '@/pages/HomePage'
 import { AboutPage } from '@/pages/AboutPage'
 import { ProductsPage } from '@/pages/ProductsPage'
@@ -49,6 +50,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <CookieConsentBanner />
         <Toaster />
       </div>
     </Router>
